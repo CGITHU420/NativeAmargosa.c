@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Native Amargosa — Produtos naturais: chás, temperos, mel, suplementos e óleos essenciais.">
+    <title>Native Amargosa — Produtos Naturais</title>
+    <style>
+      :root {
+        --bg: #f6f4ee;
+        --card: #ffffff;
+        --primary: #214e34;
+        --primary-dark: #163724;
+        --accent: #c78b2e;
+        --text: #1f2922;
+        --muted: #5a665e;
+        --border: #e1dfd7;
+      }
+
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+
+      body {
+        font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        line-height: 1.5;
+      }
+
+      header {
+        background: var(--primary);
+        color: #fff;
+        padding: 1rem 1.5rem;
+        position: sticky;
+        top: 0;
+        z-index: 10;
+      }
+
+      .nav {
+        max-width: 1100px;
+        margin: 0 auto;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+      }
+
+      .brand {
+        font-weight: 700;
+        font-size: 1.2rem;
+        color: #fff;
+        text-decoration: none;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
+
+      .nav-note {
+        font-size: 0.85rem;
+        opacity: 0.9;
+      }
+
+      .hero {
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 3.5rem 1.5rem 2rem;
+        text-align: center;
+      }
+
+      .eyebrow {
+        color: var(--accent);
+        font-weight: 700;
+        font-size: 0.8rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        margin-bottom: 0.6rem;
+      }
+
+      h1 {
+        font-size: clamp(2rem, 4vw, 3rem);
+        color: var(--primary-dark);
+        line-height: 1.15;
+        margin-bottom: 1rem;
+      }
+
+      .hero p {
+        max-width: 600px;
+        margin: 0 auto;
+        color: var(--muted);
+        font-size: 1.05rem;
+      }
+
+      .container {
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 1rem 1.5rem 4rem;
+      }
+
+      .filters {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 0.6rem;
+        margin-bottom: 2rem;
+      }
+
+      .filter-btn {
+        background: var(--card);
+        border: 1px solid var(--border);
+        color: var(--text);
+        padding: 0.55rem 1.1rem;
+        border-radius: 999px;
+        font-size: 0.95rem;
+        cursor: pointer;
+        transition: all 0.2s;
+      }
+
+      .filter-btn:hover {
+        border-color: var(--primary);
+      }
+
+      .filter-btn.active {
+        background: var(--primary);
+        border-color: var(--primary);
+        color: #fff;
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+        gap: 1.25rem;
+      }
+
+      .card {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 1.25rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.75rem;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+      }
+
+      .card-icon {
+        width: 52px;
+        height: 52px;
+        border-radius: 12px;
+        background: #edf3ee;
+        display: grid;
+        place-items: center;
+        font-size: 1.6rem;
+      }
+
+      .badge {
+        align-self: flex-start;
+        font-size: 0.75rem;
+        font-weight: 600;
+        color: var(--primary);
+        background: #e6f0e8;
+        padding: 0.2rem 0.6rem;
+        border-radius: 999px;
+      }
+
+      .card h2 {
+        font-size: 1.1rem;
+        color: var(--primary-dark);
+      }
+
+      .card p {
+        font-size: 0.92rem;
+        color: var(--muted);
+        flex: 1;
+      }
+
+      .card-footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.5rem;
+        padding-top: 0.5rem;
+        border-top: 1px solid var(--border);
+      }
+
+      .price {
+        font-weight: 700;
+        font-size: 1.1rem;
+        color: var(--primary-dark);
+      }
+
+      .buy-btn {
+        background: var(--primary);
+        color: #fff;
+        text-decoration: none;
+        padding: 0.5rem 0.9rem;
+        border-radius: 10px;
+        font-size: 0.88rem;
+        font-weight: 600;
+        transition: background 0.2s;
+      }
+
+      .buy-btn:hover {
+        background: var(--primary-dark);
+      }
+
+      footer {
+        text-align: center;
+        padding: 2rem 1.5rem;
+        border-top: 1px solid var(--border);
+        color: var(--muted);
+        font-size: 0.9rem;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="nav">
+        <a class="brand" href="./">🌿 Native Amargosa</a>
+        <span class="nav-note">Produtos Naturais</span>
+      </div>
+    </header>
+
+    <section class="hero">
+      <p class="eyebrow">Da natureza para a sua rotina</p>
+      <h1>Saúde e sabor em cada escolha natural.</h1>
+      <p>
+        Chás, temperos, mel puro, suplementos e óleos essenciais selecionados com cuidado. Escolha seus favoritos e peça pelo WhatsApp.
+      </p>
+    </section>
+
+    <main class="container">
+      <div class="filters" aria-label="Filtrar por categoria">
+        <button class="filter-btn active" data-category="todos">Todos</button>
+        <button class="filter-btn" data-category="Chás">Chás</button>
+        <button class="filter-btn" data-category="Temperos">Temperos</button>
+        <button class="filter-btn" data-category="Mel">Mel</button>
+        <button class="filter-btn" data-category="Suplementos">Suplementos</button>
+        <button class="filter-btn" data-category="Óleos">Óleos essenciais</button>
+      </div>
+
+      <div id="product-grid" class="grid"></div>
+    </main>
+
+    <footer>
+      <p><strong>Native Amargosa</strong> · Produtos Naturais</p>
+      <p>Preços e itens de exemplo — personalize com os seus produtos e seu número de WhatsApp.</p>
+    </footer>
+
+    <script>
+      // Troque pelo seu número com DDD (apenas números, começando com 55)
+      const WHATSAPP_NUMBER = "5575999999999";
+
+      const products = [
+        {
+          name: "Chá de Camomila Natural",
+          category: "Chás",
+          icon: "🍵",
+          price: "R$ 16,90",
+          description: "Flores selecionadas para um chá leve e relaxante. Pacote 50g.",
+        },
+        {
+          name: "Chá Verde Premium",
+          category: "Chás",
+          icon: "🍃",
+          price: "R$ 19,90",
+          description: "Folhas secas de alta qualidade para dar mais energia no dia. 50g.",
+        },
+        {
+          name: "Cúrcuma Pura Moída",
+          category: "Temperos",
+          icon: "🫚",
+          price: "R$ 14,50",
+          description: "Tempero natural de cor e aroma intensos para suas receitas. 100g.",
+        },
+        {
+          name: "Mix de Ervas Finas",
+          category: "Temperos",
+          icon: "🌿",
+          price: "R$ 12,90",
+          description: "Combinação equilibrada de ervas desidratadas sem conservantes. 60g.",
+        },
+        {
+          name: "Mel Silvestre Puro",
+          category: "Mel",
+          icon: "🍯",
+          price: "R$ 34,90",
+          description: "Mel puro de florada silvestre, direto do produtor. Pote 500g.",
+        },
+        {
+          name: "Própolis Verde Extrato",
+          category: "Suplementos",
+          icon: "💧",
+          price: "R$ 29,90",
+          description: "Extrato natural concentrado para o cuidado diário. Frasco 30ml.",
+        },
+        {
+          name: "Óleo Essencial de Lavanda",
+          category: "Óleos",
+          icon: "🌸",
+          price: "R$ 39,90",
+          description: "100% puro, ideal para aromaterapia e bem-estar. Frasco 10ml.",
+        },
+        {
+          name: "Óleo Essencial de Alecrim",
+          category: "Óleos",
+          icon: "🌱",
+          price: "R$ 36,90",
+          description: "Aroma refrescante para foco e ambiente revigorante. Frasco 10ml.",
+        },
+      ];
+
+      const grid = document.querySelector("#product-grid");
+      const filterButtons = document.querySelectorAll(".filter-btn");
+
+      function renderProducts(category) {
+        const list = category === "todos"
+          ? products
+          : products.filter((item) => item.category === category);
+
+        grid.replaceChildren(
+          ...list.map((item) => {
+            const card = document.createElement("article");
+            card.className = "card";
+
+            const icon = document.createElement("div");
+            icon.className = "card-icon";
+            icon.textContent = item.icon;
+
+            const badge = document.createElement("span");
+            badge.className = "badge";
+            badge.textContent = item.category;
+
+            const title = document.createElement("h2");
+            title.textContent = item.name;
+
+            const desc = document.createElement("p");
+            desc.textContent = item.description;
+
+            const footer = document.createElement("div");
+            footer.className = "card-footer";
+
+            const price = document.createElement("span");
+            price.className = "price";
+            price.textContent = item.price;
+
+            const msg = encodeURIComponent(`Olá! Tenho interesse no produto: ${item.name} (${item.price}).`);
+            const link = document.createElement("a");
+            link.className = "buy-btn";
+            link.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`;
+            link.target = "_blank";
+            link.rel = "noopener noreferrer";
+            link.textContent = "Pedir";
+
+            footer.append(price, link);
+            card.append(icon, badge, title, desc, footer);
+            return card;
+          }),
+        );
+      }
+
+      filterButtons.forEach((button) => {
+        button.addEventListener("click", () => {
+          filterButtons.forEach((btn) => btn.classList.remove("active"));
+          button.classList.add("active");
+          renderProducts(button.dataset.category);
+        });
+      });
+
+      renderProducts("todos");
+    </script>
+  </body>
+</html>
